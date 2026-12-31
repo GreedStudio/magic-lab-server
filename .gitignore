@@ -1,0 +1,23 @@
+# Per-deployment config and local credentials
+wrangler*.json
+wrangler*.jsonc
+wrangler*.toml
+!wrangler.example.jsonc
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.bundle
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+dist/
+coverage/
+*.log
+.DS_Store
+public/files/

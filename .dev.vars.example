@@ -1,0 +1,7 @@
+# 复制为 .dev.vars 用于本地 wrangler dev（勿提交真实密钥）。
+# 生产/沙箱密钥用 `wrangler secret put <NAME>` 配置。
+BIFROST_API_KEY=
+# 开启真实支付前必须配齐 LDC_CLIENT_ID 和以下两项密钥，并把 wrangler.jsonc 的 PAYMENTS_ENABLED 设为 "true"
+LDC_CLIENT_SECRET=
+# base64 编码的 Ed25519 私钥种子（32 字节）或 PKCS8 DER/PEM
+LDC_MERCHANT_PRIVATE_KEY=

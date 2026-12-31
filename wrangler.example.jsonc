@@ -1,0 +1,61 @@
+// 复制到 wrangler.jsonc 后填写应用和两套数据库。真实密钥使用 Wrangler Secrets。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-spell-worker",
+  "assets": { "directory": "./public" },
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1, "persist": true },
+    "traces": { "enabled": false }
+  },
+  "triggers": {
+    // 定时清理：过期订单、卡死的生成预占（退款一次）、限速窗口（两个库都清理）
+    "crons": ["* * * * *"]
+  },
+  "vars": {
+    "COMMUNITY_ORIGIN": "https://linux.do",
+    "JWKS_URL": "https://linux.do/mini-app-api/jwks",
+    "APP_ID": "00000000-0000-4000-8000-000000000001",
+    "PUBLIC_ORIGIN": "https://worker.example.com",
+    "LLM_URL": "https://llm.example.com/v1/chat/completions",
+    "LLM_MODEL": "your-model",
+    "LLM_TIMEOUT_MS": "60000",
+    "LLM_MAX_TOKENS": "8192",
+    "SPELL_LEASE_SECONDS": "120",
+    // 可选签名网关。留空时关闭试玩入口。
+    "PLAYTEST_PUBLIC_KEY": "",
+    "PLAYTEST_ISSUER": "",
+    "PLAYTEST_SUBJECT": "",
+    "PLAYTEST_SIGNUP_GRANT": "",
+    "TELEMETRY_EXCLUDE_USERNAME": "",
+    "SIGNUP_GRANT": "50",
+    "PAYMENTS_ENABLED": "false",
+    "LDC_GATEWAY": "https://credit.linux.do/epay",
+    "LDC_CLIENT_ID": "",
+    "ORDER_AMOUNT": "10.00",
+    "ORDER_CREDITS": "20",
+    "ORDER_TTL_SECONDS": "900",
+    "RATE_LIMIT_GENERATE": "10",
+    "RATE_LIMIT_ORDERS": "5",
+    "RATE_LIMIT_CHECKOUT": "10",
+    "RATE_LIMIT_NOTIFY": "30",
+    "RATE_LIMIT_LIBRARY": "30"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-spells-prod",
+      "database_id": "00000000-0000-4000-8000-000000000002",
+      "migrations_dir": "migrations"
+    },
+    {
+      "binding": "SANDBOX_DB",
+      "database_name": "my-spells-sandbox",
+      "database_id": "00000000-0000-4000-8000-000000000003",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

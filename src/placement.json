@@ -1,0 +1,49 @@
+{
+  "zones": [
+    "ball",
+    "heart",
+    "poop",
+    "ring",
+    "wave",
+    "crystal",
+    "pillar",
+    "sigil"
+  ],
+  "rays": [
+    "beam",
+    "column",
+    "tether"
+  ],
+  "fields": [
+    "domain",
+    "clock",
+    "vortex",
+    "black_hole",
+    "galaxy",
+    "singularity",
+    "portal",
+    "supernova"
+  ],
+  "floating": [
+    "star",
+    "planet",
+    "eye",
+    "rift"
+  ],
+  "weapons": [
+    "sword",
+    "axe",
+    "hammer",
+    "saber",
+    "scythe",
+    "arrow",
+    "shield"
+  ],
+  "projectiles": [
+    "ball",
+    "heart",
+    "poop",
+    "meteor",
+    "crystal"
+  ]
+}

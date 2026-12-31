@@ -1,0 +1,27 @@
+{
+  "name": "magic-lab-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Magic Lab backend: Cloudflare Worker + D1, Linux.do mini-app auth, spell generation, library sync, LDC payments.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node tools/startup-summary.test.mjs && vitest run",
+    "test:watch": "vitest",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local && wrangler d1 migrations apply SANDBOX_DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote && wrangler d1 migrations apply SANDBOX_DB --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "~0.8.0",
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.8.3",
+    "vitest": "~3.2.0",
+    "wrangler": "^4.20.0"
+  },
+  "dependencies": {
+    "jsonrepair": "3.15.0"
+  }
+}
